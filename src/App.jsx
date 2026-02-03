@@ -3,10 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider } from './contexts/AuthContext';
 import { AppProvider } from './contexts/AppContext';
 import Login from './components/Auth/Login';
+import ProfileSetup from './components/Profile/ProfileSetup';
 import TraineeDashboard from './components/Dashboards/TraineeDashboard';
-import TrainerDashboard from './components/Dashboards/TrainerDashboard';
-import TechnicianDashboard from './components/Dashboards/TechnicianDashboard';
-import AdminDashboard from './components/Dashboards/AdminDashboard';
 import TrainingModule from './components/Training/TrainingModule';
 import LabRulesModule from './components/Training/LabRulesModule';
 import TestModule from './components/Testing/TestModule';
@@ -21,50 +19,38 @@ function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             
-            <Route path="/trainee" element={
-              <ProtectedRoute allowedRoles={['trainee']}>
+            <Route path="/profile-setup" element={
+              <ProtectedRoute>
+                <ProfileSetup />
+              </ProtectedRoute>
+            } />
+            
+            <Route path="/dashboard" element={
+              <ProtectedRoute>
                 <TraineeDashboard />
               </ProtectedRoute>
             } />
             
-            <Route path="/trainer" element={
-              <ProtectedRoute allowedRoles={['trainer']}>
-                <TrainerDashboard />
-              </ProtectedRoute>
-            } />
-            
-            <Route path="/technician" element={
-              <ProtectedRoute allowedRoles={['technician']}>
-                <TechnicianDashboard />
-              </ProtectedRoute>
-            } />
-            
-            <Route path="/admin" element={
-              <ProtectedRoute allowedRoles={['admin']}>
-                <AdminDashboard />
-              </ProtectedRoute>
-            } />
-            
             <Route path="/lab-rules/:machineId" element={
-              <ProtectedRoute allowedRoles={['trainee']}>
+              <ProtectedRoute>
                 <LabRulesModule />
               </ProtectedRoute>
             } />
             
             <Route path="/training/:machineId" element={
-              <ProtectedRoute allowedRoles={['trainee', 'trainer', 'technician', 'admin']}>
+              <ProtectedRoute>
                 <TrainingModule />
               </ProtectedRoute>
             } />
             
             <Route path="/test/:machineId" element={
-              <ProtectedRoute allowedRoles={['trainee']}>
+              <ProtectedRoute>
                 <TestModule />
               </ProtectedRoute>
             } />
             
             <Route path="/certificate/:certificateId" element={
-              <ProtectedRoute allowedRoles={['trainee', 'trainer', 'technician', 'admin']}>
+              <ProtectedRoute>
                 <CertificateView />
               </ProtectedRoute>
             } />

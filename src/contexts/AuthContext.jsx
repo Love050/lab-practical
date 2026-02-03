@@ -24,55 +24,32 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (email, password) => {
-    // Demo users for different roles
-    const demoUsers = [
-      {
-        id: 1,
-        email: 'trainee@lab.com',
-        password: 'trainee123',
-        role: 'trainee',
-        name: 'John Doe',
-        points: 850,
-        certificates: []
-      },
-      {
-        id: 2,
-        email: 'trainer@lab.com',
-        password: 'trainer123',
-        role: 'trainer',
-        name: 'Dr. Sarah Smith',
-        department: 'Mechanical Engineering'
-      },
-      {
-        id: 3,
-        email: 'tech@lab.com',
-        password: 'tech123',
-        role: 'technician',
-        name: 'Mike Johnson',
-        department: 'Lab Operations'
-      },
-      {
-        id: 4,
-        email: 'admin@lab.com',
-        password: 'admin123',
-        role: 'admin',
-        name: 'Admin User',
-        department: 'Administration'
+    // Simple authentication - in production, this would call an API
+    // For now, accept any email/password and create a new user
+    if (email && password) {
+      // Check if user already exists in localStorage
+      const existingUsers = JSON.parse(localStorage.getItem('allUsers') || '{}');
+      let userData = existingUsers[email];
+
+      if (!userData) {
+        // New user - create basic profile
+        userData = {
+          id: Date.now(),
+          email: email,
+          points: 0,
+          certificates: [],
+          createdAt: new Date().toISOString()
+        };
+        existingUsers[email] = userData;
+        localStorage.setItem('allUsers', JSON.stringify(existingUsers));
       }
-    ];
 
-    const foundUser = demoUsers.find(
-      u => u.email === email && u.password === password
-    );
-
-    if (foundUser) {
-      const { password, ...userWithoutPassword } = foundUser;
-      setUser(userWithoutPassword);
-      localStorage.setItem('user', JSON.stringify(userWithoutPassword));
-      return { success: true, user: userWithoutPassword };
+      setUser(userData);
+      localStorage.setItem('user', JSON.stringify(userData));
+      return { success: true, user: userData };
     }
 
-    return { success: false, message: 'Invalid email or password' };
+    return { success: false, message: 'Please enter email and password' };
   };
 
   const logout = () => {
@@ -84,6 +61,21 @@ export const AuthProvider = ({ children }) => {
     const updatedUser = { ...user, ...userData };
     setUser(updatedUser);
     localStorage.setItem('user', JSON.stringify(updatedUser));
+    
+    // Also update in allUsers
+    const existingUsers = JSON.parse(localStorage.getItem('allUsers') || '{}');
+    if (existingUsers[updatedUser.email]) {
+      existingUsers[updatedUser.email] = updatedUser;
+      localStorage.setItem('allUsers', JSON.stringify(existingUsers));
+    }
+  };
+
+  const updateProfile = (profileData) => {
+    // Update user with profile information (name, course, branch, year)
+    updateUser({
+      ...profileData,
+      profileComplete: true
+    });
   };
 
   const value = {
@@ -91,6 +83,7 @@ export const AuthProvider = ({ children }) => {
     login,
     logout,
     updateUser,
+    updateProfile,
     loading,
     isAuthenticated: !!user
   };

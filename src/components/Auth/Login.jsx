@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { GraduationCap, Lock, Mail, AlertCircle, Sparkles } from 'lucide-react';
+import { GraduationCap, Lock, Mail, AlertCircle, UserPlus } from 'lucide-react';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -20,14 +20,12 @@ const Login = () => {
       const result = login(email, password);
       
       if (result.success) {
-        // Navigate based on role
-        const roleRoutes = {
-          trainee: '/trainee',
-          trainer: '/trainer',
-          technician: '/technician',
-          admin: '/admin'
-        };
-        navigate(roleRoutes[result.user.role]);
+        // Check if profile is complete
+        if (!result.user.profileComplete) {
+          navigate('/profile-setup');
+        } else {
+          navigate('/dashboard');
+        }
       } else {
         setError(result.message);
       }
@@ -36,18 +34,6 @@ const Login = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const demoAccounts = [
-    { role: 'Trainee', email: 'trainee@lab.com', password: 'trainee123' },
-    { role: 'Trainer', email: 'trainer@lab.com', password: 'trainer123' },
-    { role: 'Technician', email: 'tech@lab.com', password: 'tech123' },
-    { role: 'Admin', email: 'admin@lab.com', password: 'admin123' }
-  ];
-
-  const fillDemo = (account) => {
-    setEmail(account.email);
-    setPassword(account.password);
   };
 
   return (
@@ -121,27 +107,20 @@ const Login = () => {
           </form>
 
           <div className="mt-8 pt-6 border-t border-gray-200">
-            <div className="flex items-center gap-2 mb-4">
-              <Sparkles size={18} className="text-warning-500" />
-              <p className="text-sm font-medium text-gray-700">Demo Accounts</p>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {demoAccounts.map((account, index) => (
-                <button
-                  key={index}
-                  onClick={() => fillDemo(account)}
-                  className="p-2 text-sm bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors text-left border border-gray-200"
-                >
-                  <div className="font-semibold text-gray-800">{account.role}</div>
-                  <div className="text-xs text-gray-500 truncate">{account.email}</div>
-                </button>
-              ))}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <UserPlus size={18} className="text-blue-600" />
+                <p className="text-sm font-semibold text-blue-800">New User?</p>
+              </div>
+              <p className="text-sm text-blue-700">
+                Simply enter any email and password to create your account. You'll be asked to complete your profile on first login.
+              </p>
             </div>
           </div>
         </div>
 
         <div className="mt-6 text-center text-white text-sm animate-fade-in">
-          <p>Secure • Verified • Professional Training</p>
+          <p>Secure • Personalized • Professional Training</p>
         </div>
       </div>
     </div>
