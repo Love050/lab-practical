@@ -25,6 +25,192 @@ const TestModule = () => {
 
   // Generate test questions dynamically
   const generateQuestions = () => {
+    if (!machine) {
+      return [];
+    }
+
+    if (machine.id === 'bpharm-biotech') {
+      return [
+        {
+          id: 'q1',
+          type: 'knowledge',
+          question: 'In a compound microscope, total magnification is calculated as:',
+          imagePath: '/instrument-images/image1.jpeg',
+          options: [
+            'Objective magnification x eyepiece magnification',
+            'Objective magnification + eyepiece magnification',
+            'Eyepiece magnification divided by objective magnification',
+            'Condenser magnification x stage magnification'
+          ],
+          correctAnswer: 0
+        },
+        {
+          id: 'q2',
+          type: 'knowledge',
+          question: 'Which objective lens is commonly used for oil immersion in a compound microscope?',
+          options: ['10x', '40x', '100x', '4x'],
+          correctAnswer: 2
+        },
+        {
+          id: 'q3',
+          type: 'knowledge',
+          question: 'A pH meter determines pH primarily by measuring:',
+          imagePath: '/instrument-images/image12.jpeg',
+          options: [
+            'Color intensity of the sample',
+            'Potential difference between glass and reference electrodes',
+            'Sample turbidity',
+            'Solution weight'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q4',
+          type: 'procedure',
+          question: 'Which calibration buffers are typically used for pH meter calibration?',
+          options: [
+            'pH 2.0, 6.5, 12.0',
+            'pH 4.0, 7.0, 10.0',
+            'pH 1.0, 7.0, 14.0',
+            'Only pH 7.0'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q5',
+          type: 'knowledge',
+          question: 'Analytical balances commonly achieve which precision range?',
+          options: [
+            '1 g to 10 g',
+            '0.1 mg to 0.01 mg',
+            '10 mg to 50 mg only',
+            '0.5 g to 1 g'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q6',
+          type: 'safety',
+          question: 'Why is a draft shield critical in analytical weighing?',
+          imagePath: '/instrument-images/image20.jpeg',
+          options: [
+            'It makes the display brighter',
+            'It protects from air currents that cause reading fluctuation',
+            'It sterilizes the sample',
+            'It cools the sample rapidly'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q7',
+          type: 'knowledge',
+          question: 'Probe sonicators usually operate in which frequency range?',
+          options: ['1-5 kHz', '20-40 kHz', '100-300 kHz', '1-2 MHz'],
+          correctAnswer: 1
+        },
+        {
+          id: 'q8',
+          type: 'knowledge',
+          question: 'The main mechanism for disruption during probe sonication is:',
+          imagePath: '/instrument-images/image24.jpeg',
+          options: [
+            'Sedimentation',
+            'Cavitation bubble formation and collapse',
+            'Magnetic stirring',
+            'UV oxidation'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q9',
+          type: 'safety',
+          question: 'During probe sonication, cooling (ice bath or jacket) is needed to:',
+          options: [
+            'Increase pH',
+            'Prevent thermal degradation due to heat generation',
+            'Increase sample volume',
+            'Calibrate the transducer'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q10',
+          type: 'knowledge',
+          question: 'A heating mantle is preferred over open flame because it provides:',
+          options: [
+            'Direct flame contact for fast heating',
+            'Uniform, controlled, flame-free heating',
+            'Cooling and heating at the same time',
+            'Automatic sterilization'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q11',
+          type: 'knowledge',
+          question: 'Typical autoclave sterilization conditions are closest to:',
+          options: [
+            '80 C, atmospheric pressure, 2 minutes',
+            '100 C, 5 psi, 5 minutes',
+            '121-134 C, 15-20 psi, 10-60 minutes',
+            '200 C, dry heat, 1 minute'
+          ],
+          correctAnswer: 2
+        },
+        {
+          id: 'q12',
+          type: 'safety',
+          question: 'Before opening an autoclave after a cycle, you must ensure:',
+          options: [
+            'The door is hot',
+            'Pressure has returned to safe level',
+            'The timer display is off',
+            'The chamber light is on'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q13',
+          type: 'procedure',
+          question: 'Which is the correct microscope focusing sequence for a new slide?',
+          imagePath: '/instrument-images/image26.png',
+          options: [
+            'Fine focus first, then coarse focus',
+            'Start with low power and coarse focus, then fine focus',
+            'Use oil immersion objective immediately',
+            'Adjust eyepiece only, no stage movement'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q14',
+          type: 'procedure',
+          question: 'For reliable pH readings, what should be done between two different samples?',
+          imagePath: '/instrument-images/image13.jpeg',
+          options: [
+            'Shake electrode in air and continue',
+            'Rinse electrode with distilled water and gently blot',
+            'Wipe electrode bulb with tissue vigorously',
+            'Recalibrate with random solution every time'
+          ],
+          correctAnswer: 1
+        },
+        {
+          id: 'q15',
+          type: 'safety',
+          question: 'Which practice is correct while operating a probe sonicator?',
+          imagePath: '/instrument-images/image25.png',
+          options: [
+            'Run continuously at max power without cooling',
+            'Use appropriate immersion depth and apply cooling control',
+            'Keep the probe touching the beaker bottom',
+            'Operate with loose probe connector for flexibility'
+          ],
+          correctAnswer: 1
+        }
+      ];
+    }
+
     const knowledgeQuestions = [
       {
         id: 'q1',
@@ -462,6 +648,13 @@ const TestModule = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               {currentQuestionData.question}
             </h2>
+            {currentQuestionData.imagePath && (
+              <img
+                src={currentQuestionData.imagePath}
+                alt="Question reference"
+                className="w-full max-w-2xl rounded-lg border border-gray-200 mb-4"
+              />
+            )}
           </div>
 
           <div className="space-y-3">

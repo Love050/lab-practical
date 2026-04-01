@@ -58,12 +58,33 @@ const TrainingModule = () => {
     switch (section.type) {
       case 'video':
         return (
-          <div className="bg-gray-900 rounded-lg aspect-video flex items-center justify-center mb-6">
-            <div className="text-center">
-              <PlayCircle size={64} className="text-white mx-auto mb-4" />
-              <p className="text-white text-lg">Video: {section.title}</p>
-              <p className="text-gray-400 mt-2">{section.content}</p>
+          <div className="bg-gray-900 rounded-lg p-6 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div className="text-center md:text-left">
+                <PlayCircle size={64} className="text-white mb-4 mx-auto md:mx-0" />
+                <p className="text-white text-lg font-semibold">{section.title}</p>
+                <p className="text-gray-300 mt-2">{section.content}</p>
+              </div>
+              {section.imagePath && (
+                <img
+                  src={section.imagePath}
+                  alt={section.title}
+                  className="w-full max-h-64 object-cover rounded-lg border border-gray-700"
+                />
+              )}
             </div>
+            {section.imageGallery && section.imageGallery.length > 0 && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+                {section.imageGallery.map((image, index) => (
+                  <img
+                    key={`${section.id}-gallery-${index}`}
+                    src={image}
+                    alt={`${section.title} visual ${index + 1}`}
+                    className="w-full h-24 object-cover rounded-md border border-gray-700"
+                  />
+                ))}
+              </div>
+            )}
           </div>
         );
       
@@ -74,14 +95,48 @@ const TrainingModule = () => {
               <Image size={64} className="text-primary-600 mx-auto mb-4" />
               <p className="text-lg font-semibold mb-2">{section.title}</p>
               <p className="text-gray-700">{section.content}</p>
+              {section.keyFormula && (
+                <div className="mt-4 bg-white border border-primary-200 rounded-lg p-3">
+                  <p className="text-sm font-semibold text-primary-800">{section.keyFormula}</p>
+                </div>
+              )}
+              {section.imagePath && (
+                <img
+                  src={section.imagePath}
+                  alt={section.title}
+                  className="mx-auto mt-6 w-full max-w-xl rounded-lg border border-primary-200"
+                />
+              )}
+              {section.imageGallery && section.imageGallery.length > 0 && (
+                <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {section.imageGallery.map((image, index) => (
+                    <img
+                      key={`${section.id}-diagram-gallery-${index}`}
+                      src={image}
+                      alt={`${section.title} diagram ${index + 1}`}
+                      className="w-full h-32 object-cover rounded-md border border-primary-200 bg-white"
+                    />
+                  ))}
+                </div>
+              )}
               <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4">
-                {['Component A', 'Component B', 'Component C', 'Component D', 'Component E', 'Component F'].map((comp, idx) => (
+                {(section.components || ['Component A', 'Component B', 'Component C', 'Component D', 'Component E', 'Component F']).map((comp, idx) => (
                   <div key={idx} className="bg-white p-4 rounded-lg shadow-sm">
                     <div className="w-12 h-12 bg-primary-200 rounded-full mx-auto mb-2"></div>
                     <p className="text-sm font-medium">{comp}</p>
                   </div>
                 ))}
               </div>
+              {section.workingSteps && section.workingSteps.length > 0 && (
+                <div className="mt-6 bg-white border border-primary-200 rounded-lg p-4 text-left">
+                  <p className="font-semibold text-primary-900 mb-2">Working Steps:</p>
+                  <ol className="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                    {section.workingSteps.map((step, index) => (
+                      <li key={`${section.id}-step-${index}`}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </div>
           </div>
         );
@@ -93,22 +148,54 @@ const TrainingModule = () => {
               <h3 className="text-2xl font-bold mb-4">{section.title}</h3>
               <div className="space-y-4 text-gray-700 leading-relaxed">
                 <p>{section.content}</p>
+                {section.imagePath && (
+                  <img
+                    src={section.imagePath}
+                    alt={section.title}
+                    className="w-full max-w-xl rounded-lg border border-gray-200"
+                  />
+                )}
+                {section.imageGallery && section.imageGallery.length > 0 && (
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    {section.imageGallery.map((image, index) => (
+                      <img
+                        key={`${section.id}-text-gallery-${index}`}
+                        src={image}
+                        alt={`${section.title} reference ${index + 1}`}
+                        className="w-full h-24 object-cover rounded-md border border-gray-200"
+                      />
+                    ))}
+                  </div>
+                )}
                 <div className="bg-primary-50 border-l-4 border-primary-500 p-4 my-4">
                   <p className="font-semibold text-primary-900">Key Points:</p>
                   <ul className="list-disc list-inside mt-2 space-y-1">
-                    <li>Always follow safety procedures</li>
-                    <li>Check equipment before use</li>
-                    <li>Maintain proper documentation</li>
-                    <li>Report any issues immediately</li>
+                    {(section.keyPoints || [
+                      'Always follow safety procedures',
+                      'Check equipment before use',
+                      'Maintain proper documentation',
+                      'Report any issues immediately'
+                    ]).map((point, index) => (
+                      <li key={index}>{point}</li>
+                    ))}
                   </ul>
                 </div>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                {section.workingSteps && section.workingSteps.length > 0 && (
+                  <div className="bg-secondary-50 border-l-4 border-secondary-500 p-4 my-4">
+                    <p className="font-semibold text-secondary-900">Standard Working Sequence:</p>
+                    <ol className="list-decimal list-inside mt-2 space-y-1 text-secondary-900">
+                      {section.workingSteps.map((step, index) => (
+                        <li key={`${section.id}-text-step-${index}`}>{step}</li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
                 <div className="bg-warning-50 border-l-4 border-warning-500 p-4 my-4">
                   <div className="flex items-start gap-2">
                     <AlertTriangle className="text-warning-600 mt-1" size={20} />
                     <div>
                       <p className="font-semibold text-warning-900">Safety Warning</p>
-                      <p className="text-warning-800 mt-1">Always wear appropriate personal protective equipment (PPE) when operating this machine.</p>
+                      <p className="text-warning-800 mt-1">{section.safetyNote || 'Always wear appropriate personal protective equipment (PPE) when operating this machine.'}</p>
                     </div>
                   </div>
                 </div>
